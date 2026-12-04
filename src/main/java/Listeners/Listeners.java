@@ -1,3 +1,5 @@
+package Listeners;
+
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
@@ -5,11 +7,12 @@ import com.microsoft.playwright.Page;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import DriverFactory.*;
 
 import java.nio.file.Paths;
 
 public class Listeners implements ITestListener {
-
+    private DriverFactory driverFactory;
     private static ExtentReports extent;
     private static final ThreadLocal<ExtentTest> test  = new ThreadLocal<>();
 
@@ -40,7 +43,7 @@ public class Listeners implements ITestListener {
     @Override
     public void onTestFailure(ITestResult result) {
         test.get().fail(result.getThrowable());
-        Page page = DriverFactory.getPage();
+        Page page = driverFactory.getPage();
         if (page != null) {
             String fileName = result.getMethod().getMethodName() + ".png";
             page.screenshot(new Page.ScreenshotOptions()

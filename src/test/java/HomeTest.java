@@ -1,3 +1,4 @@
+import Base.BaseTest;
 import Pages.HomePage;
 import Pages.LoginPage;
 import Utils.ConfigReader;

@@ -1,3 +1,4 @@
+import Base.BaseTest;
 import Utils.ConfigReader;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -23,22 +24,6 @@ public class ChildWindowTest extends BaseTest
     {
         try {
             System.out.println("Pages open in this context: " + context.pages().size());
-        }
-        catch (Exception e) {
-            System.out.println("Exception Error: " + e.getMessage());
-        }
-    }
-
-    @Test(description = "Ways to extract text: textContent, innerText, inputValue")
-    public void textExtraction()
-    {
-        try {
-            Locator link = childWindowPage.getBlinkingLink();
-            System.out.println("textContent: " + link.textContent());
-            System.out.println("innerText:   " + link.innerText());
-
-            childWindowPage.getUsername().fill("practice");
-            System.out.println("inputValue:  " + childWindowPage.getUsername().inputValue());
         }
         catch (Exception e) {
             System.out.println("Exception Error: " + e.getMessage());
@@ -98,7 +83,7 @@ public class ChildWindowTest extends BaseTest
                     .setScreenshots(true)
                     .setSnapshots(true)
                     .setSources(true));
-            childWindowPage.getUsername().fill("practiceuser");
+            childWindowPage.getUsername().fill("practiceUser");
             childWindowPage.getUserRadio().click();
             childWindowPage.getOkayButton().click();
             context.tracing().stop(new Tracing.StopOptions().setPath(Paths.get("trace.zip")));
