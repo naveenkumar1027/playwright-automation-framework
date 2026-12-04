@@ -1,0 +1,30 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EventHub Suite">
+    <listeners>
+        <listener class-name="Listeners"/>
+    </listeners>
+
+    <test name="Login Tests">
+        <classes>
+            <class name="LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Home Tests">
+        <classes>
+            <class name="HomeTest"/>
+        </classes>
+    </test>
+
+    <test name="Child Window Test">
+        <classes>
+            <class name="ChildWindowTest"/>
+        </classes>
+    </test>
+
+    <test name="FrameWork Test">
+        <classes>
+            <class name="FrameWorkTest"/>
+        </classes>
+    </test>
+</suite>
