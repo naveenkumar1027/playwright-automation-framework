@@ -1,7 +1,9 @@
-import Base.BaseTest;
-import Pages.HomePage;
-import Pages.LoginPage;
-import Utils.ConfigReader;
+package tests;
+
+import base.BaseTest;
+import pages.HomePage;
+import pages.LoginPage;
+import utils.ConfigReader;
 import com.microsoft.playwright.Locator;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -88,7 +90,6 @@ public class HomeTest extends BaseTest {
     @Test(description = "Book an event, verify it in My Bookings and seats reduced")
     public void bookingFlow()
     {
-        try {
             int seatsBefore = homePage.getSeatsLeft(eventName);
 
             homePage.clickBookNow(eventName);
@@ -99,28 +100,21 @@ public class HomeTest extends BaseTest {
                     ConfigReader.data("phone"));
             homePage.confirmBooking();
             assertThat(homePage.getBookingSuccessMessage()).isVisible();
-
             String bookingRef = homePage.getBookingRef();
             homePage.goToMyBookings();
             assertThat(homePage.getBookingCard(bookingRef)).isVisible();
-
             homePage.goToEvents();
             assertThat(homePage.getEventCard(eventName)).isVisible();
             int seatsAfter = homePage.getSeatsLeft(eventName);
-
             System.out.println("Seats before: " + seatsBefore + " | after: " + seatsAfter);
+            page.reload();
             Assert.assertTrue(seatsBefore > seatsAfter, "Seats should reduce after booking");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Exception Error: " + e.getMessage());
-        }
     }
 
     @Test(description = "Create an event using CSS (#id) locators")
-    public void createEvent() {
-        try {
-            homePage.goToAdminEvents(ConfigReader.get("adminEventsUrl"));
+    public void createEvent()
+    {
+        homePage.goToAdminEvents(ConfigReader.get("adminEventsUrl"));
             homePage.createEvent(
                     ConfigReader.data("newEventTitle"),
                     ConfigReader.data("newEventDescription"),
@@ -131,10 +125,5 @@ public class HomeTest extends BaseTest {
                     ConfigReader.data("newEventPrice"),
                     ConfigReader.data("newEventSeats"));
             assertThat(homePage.getEventCreatedMessage()).isVisible();
-        }
-        catch (Exception e)
-        {
-            System.out.println("Exception Error: " + e.getMessage());
-        }
     }
 }

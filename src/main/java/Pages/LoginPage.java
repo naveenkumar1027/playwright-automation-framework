@@ -1,23 +1,20 @@
-package Pages;
+package pages;
 
-import Utils.ConfigReader;
+import utils.ConfigReader;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 
 public class LoginPage {
 
-    private final Page page;
-
+    Page page;
     private final Locator emailInput;
     private final Locator passwordInput;
     private final Locator signInButton;
 
     public LoginPage(Page page) {
-        Page page1;
         this.page = page;
-        page1 = page;
-        page1.navigate(ConfigReader.get("baseUrl"));
+        page.navigate(ConfigReader.get("baseUrl"));
         this.emailInput = page.getByLabel("Email");
         this.passwordInput = page.getByLabel("Password");
         this.signInButton = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Sign In"));
@@ -42,7 +39,9 @@ public class LoginPage {
         return new HomePage(page);
     }
 
-    public Locator getSignInButton() {
+    public Locator get()
+    {
         return signInButton;
     }
+
 }

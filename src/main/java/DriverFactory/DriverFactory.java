@@ -1,6 +1,6 @@
-package DriverFactory;
+package driverfactory;
 
-import Utils.ConfigReader;
+import utils.ConfigReader;
 import com.microsoft.playwright.*;
 import lombok.Getter;
 
@@ -11,24 +11,23 @@ public class DriverFactory {
     private static BrowserContext context;
     private static Page page;
 
-    public  Page initBrowser() {
+    public  static Page initBrowser() {
         boolean headless = Boolean.parseBoolean(ConfigReader.get("headless"));
         playwright = Playwright.create();
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setChannel("chrome").setHeadless(headless));
+        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setChannel("chrome").setHeadless(headless).setSlowMo(3000));
         context = browser.newContext();
         page = context.newPage();
-        page.setDefaultTimeout(Double.parseDouble(ConfigReader.get("timeout")));
         return page;
     }
 
-    public Page getPage() {
+    public static Page getPage() {
         return page;
     }
 
-    public BrowserContext getContext() {
+    public static BrowserContext getContext() {
         return context;
     }
-    public  void quitBrowser() {
+    public static void  quitBrowser() {
         context.close();
         browser.close();
         playwright.close();

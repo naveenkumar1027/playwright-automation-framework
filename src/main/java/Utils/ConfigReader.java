@@ -1,4 +1,4 @@
-package Utils;
+package utils;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -36,6 +36,20 @@ public class ConfigReader {
 
     public static String getPassword(String key) {
         return config.getProperty(key);
+    }
+
+    public static Object[][] invalidLoginData()
+    {
+        String[] users = ConfigReader.get("invalidEmail").split(",");
+        String[] passwords = ConfigReader.get("invalidPassword").split(",");
+        int count = Math.min(users.length, passwords.length);
+        Object[][] data = new Object[count][2];
+        for (int i = 0; i < users.length; i++)
+        {
+            data[i][0] = users[i].trim();
+            data[i][1] = passwords[i].trim();
+        }
+        return data;
     }
 
 }

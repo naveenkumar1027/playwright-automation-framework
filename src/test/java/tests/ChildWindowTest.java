@@ -1,5 +1,7 @@
-import Base.BaseTest;
-import Utils.ConfigReader;
+package tests;
+import base.BaseTest;
+import pages.ChildWindowPage;
+import utils.ConfigReader;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Tracing;
@@ -11,55 +13,40 @@ import java.nio.file.Paths;
 
 public class ChildWindowTest extends BaseTest
 {
-    private Pages.ChildWindowPage childWindowPage;
+    private ChildWindowPage childWindowPage;
 
     @BeforeMethod
     public void openPracticePage() {
         page.navigate(ConfigReader.get("practiceLoginUrl"));
-        childWindowPage = new Pages.ChildWindowPage(page);
+        childWindowPage = new ChildWindowPage(page);
     }
 
     @Test
     public void browserContextAndPage()
     {
-        try {
             System.out.println("Pages open in this context: " + context.pages().size());
-        }
-        catch (Exception e) {
-            System.out.println("Exception Error: " + e.getMessage());
-        }
     }
 
     @Test(description = "Open child window, read email, switch back to parent")
     public void childWindowHandle()
     {
-        try {
             Page newPage = childWindowPage.openChildWindow(context);
             String email = childWindowPage.getEmailFromChildWindow(newPage);
             childWindowPage.getUsername().fill(email);
             System.out.println(childWindowPage.getUsername().inputValue());
             page.waitForTimeout(5000);
-        }catch (Exception e) {
-            System.out.println("Exception Error: " + e.getMessage());
-        }
     }
 
     @Test(description = "Select a dropdown option with selectOption()")
     public void dropdown()
     {
-        try {
             childWindowPage.selectDropdown("Teacher");
             page.waitForTimeout(5000);
-        }
-        catch (Exception e) {
-            System.out.println("Exception Error: " + e.getMessage());
-        }
     }
 
     @Test
     public void radioAndCheckbox()
     {
-        try {
             Locator radioBtn = childWindowPage.getUserRadio();
             radioBtn.click();
             childWindowPage.getOkayButton().click();
@@ -69,16 +56,11 @@ public class ChildWindowTest extends BaseTest
             checkBox.check();
             Assert.assertTrue(checkBox.isChecked());
             page.waitForTimeout(5000);
-        }
-        catch (Exception e) {
-            System.out.println("Exception Error: " + e.getMessage());
-        }
     }
 
     @Test
     public void traceDemo()
     {
-        try {
             context.tracing().start(new Tracing.StartOptions()
                     .setScreenshots(true)
                     .setSnapshots(true)
@@ -86,10 +68,6 @@ public class ChildWindowTest extends BaseTest
             childWindowPage.getUsername().fill("practiceUser");
             childWindowPage.getUserRadio().click();
             childWindowPage.getOkayButton().click();
-            context.tracing().stop(new Tracing.StopOptions().setPath(Paths.get("trace.zip")));
-        }
-        catch (Exception e) {
-            System.out.println("Exception Error: " + e.getMessage());
-        }
+            context.tracing().stop(new Tracing.StopOptions().setPath(Paths.get("C:\\Users\\ICANIO-10096\\IdeaProjects\\Fixing-FrameWork\\Suite-Reports/trace.zip")));
     }
 }

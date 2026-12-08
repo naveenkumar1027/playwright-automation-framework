@@ -1,11 +1,10 @@
-package Base;
+package base;
 
-import DriverFactory.DriverFactory;
+import driverfactory.DriverFactory;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-import DriverFactory.*;
 
 public class BaseTest {
 

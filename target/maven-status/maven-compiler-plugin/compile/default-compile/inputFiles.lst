@@ -1,8 +1,8 @@
-C:\Users\ICANIO-10096\Downloads\AutomationFramework (1)\AutomationFramework\src\main\java\BaseTest.java
-C:\Users\ICANIO-10096\Downloads\AutomationFramework (1)\AutomationFramework\src\main\java\DriverFactory.java
-C:\Users\ICANIO-10096\Downloads\AutomationFramework (1)\AutomationFramework\src\main\java\Listeners.java
-C:\Users\ICANIO-10096\Downloads\AutomationFramework (1)\AutomationFramework\src\main\java\Pages\AutomationPracticePage.java
-C:\Users\ICANIO-10096\Downloads\AutomationFramework (1)\AutomationFramework\src\main\java\Pages\HomePage.java
-C:\Users\ICANIO-10096\Downloads\AutomationFramework (1)\AutomationFramework\src\main\java\Pages\LoginPage.java
-C:\Users\ICANIO-10096\Downloads\AutomationFramework (1)\AutomationFramework\src\main\java\Pages\PracticeLoginPage.java
-C:\Users\ICANIO-10096\Downloads\AutomationFramework (1)\AutomationFramework\src\main\java\Utils\ConfigReader.java
+C:\Users\ICANIO-10096\IdeaProjects\Fixing-FrameWork\src\main\java\base\BaseTest.java
+C:\Users\ICANIO-10096\IdeaProjects\Fixing-FrameWork\src\main\java\driverfactory\DriverFactory.java
+C:\Users\ICANIO-10096\IdeaProjects\Fixing-FrameWork\src\main\java\listeners\Listeners.java
+C:\Users\ICANIO-10096\IdeaProjects\Fixing-FrameWork\src\main\java\pages\ChildWindowPage.java
+C:\Users\ICANIO-10096\IdeaProjects\Fixing-FrameWork\src\main\java\pages\FrameWorkPage.java
+C:\Users\ICANIO-10096\IdeaProjects\Fixing-FrameWork\src\main\java\pages\HomePage.java
+C:\Users\ICANIO-10096\IdeaProjects\Fixing-FrameWork\src\main\java\pages\LoginPage.java
+C:\Users\ICANIO-10096\IdeaProjects\Fixing-FrameWork\src\main\java\utils\ConfigReader.java

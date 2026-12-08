@@ -1,8 +1,3 @@
-Pages\AutomationPracticePage.class
 Utils\ConfigReader.class
-DriverFactory.class
 Pages\LoginPage.class
 Pages\HomePage.class
-Pages\PracticeLoginPage.class
-BaseTest.class
-Listeners.class

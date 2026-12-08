@@ -1,4 +1,4 @@
-package Pages;
+package pages;
 
 import com.microsoft.playwright.FrameLocator;
 import com.microsoft.playwright.Locator;
@@ -45,11 +45,11 @@ public class FrameWorkPage {
 
     public void takeScreenshots()
     {
-        page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get("screenshot.png")));
+        page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get("Suite-Reports/screenshots/screenshot.png")));
         Locator textBox = page.getByPlaceholder("Hide/Show Example");
-        textBox.screenshot(new Locator.ScreenshotOptions().setPath(Paths.get("" +
-                "screenshot2.png")));
+        textBox.screenshot(new Locator.ScreenshotOptions().setPath(Paths.get(
+                "Suite-Reports/screenshots/screenshot2.png")));
         page.locator("#hide-textbox").click();
-        page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get("screenshot3.png")));
+        page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get("Suite-Reports/screenshot3.png")));
     }
 }

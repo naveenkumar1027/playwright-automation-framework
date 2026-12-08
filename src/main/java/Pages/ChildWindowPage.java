@@ -1,4 +1,4 @@
-package Pages;
+package pages;
 
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Locator;
