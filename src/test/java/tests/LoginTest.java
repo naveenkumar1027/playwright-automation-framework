@@ -5,7 +5,7 @@ import org.testng.annotations.BeforeMethod;
 import pages.HomePage;
 import pages.LoginPage;
 import pages.LoginPage.*;
-import utils.ConfigReader;
+import utilites.ConfigReader;
 import org.testng.annotations.Test;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;

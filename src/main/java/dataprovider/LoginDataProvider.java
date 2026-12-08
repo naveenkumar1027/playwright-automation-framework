@@ -1,7 +1,7 @@
 package dataprovider;
 
 import org.testng.annotations.DataProvider;
-import utils.ConfigReader;
+import utilites.ConfigReader;
 
 public class LoginDataProvider {
 

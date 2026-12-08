@@ -1,6 +1,6 @@
 package driverfactory;
 
-import utils.ConfigReader;
+import utilites.ConfigReader;
 import com.microsoft.playwright.*;
 import lombok.Getter;
 

@@ -2,11 +2,9 @@ package tests;
 
 import base.BaseTest;
 import pages.FrameWorkPage;
-import utils.ConfigReader;
+import utilites.ConfigReader;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.WaitUntilState;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 

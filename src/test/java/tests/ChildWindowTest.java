@@ -1,7 +1,7 @@
 package tests;
 import base.BaseTest;
 import pages.ChildWindowPage;
-import utils.ConfigReader;
+import utilites.ConfigReader;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Tracing;

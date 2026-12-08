@@ -3,7 +3,7 @@ package tests;
 import base.BaseTest;
 import pages.HomePage;
 import pages.LoginPage;
-import utils.ConfigReader;
+import utilites.ConfigReader;
 import com.microsoft.playwright.Locator;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
