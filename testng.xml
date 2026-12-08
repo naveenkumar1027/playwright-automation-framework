@@ -10,21 +10,21 @@
         </classes>
     </test>
 
-<!--    <test name="Home tests">-->
-<!--        <classes>-->
-<!--            <class name="tests.HomeTest"/>-->
-<!--        </classes>-->
-<!--    </test>-->
+    <test name="Home tests">
+        <classes>
+            <class name="tests.HomeTest"/>
+        </classes>
+    </test>
 
-<!--    <test name="Child Window Test">-->
-<!--        <classes>-->
-<!--            <class name="tests.ChildWindowTest"/>-->
-<!--        </classes>-->
-<!--    </test>-->
+    <test name="Child Window Test">
+        <classes>
+            <class name="tests.ChildWindowTest"/>
+        </classes>
+    </test>
 
-<!--    <test name="FrameWork Test">-->
-<!--        <classes>-->
-<!--            <class name="tests.FrameWorkTest"/>-->
-<!--        </classes>-->
-<!--    </test>-->
+    <test name="FrameWork Test">
+        <classes>
+            <class name="tests.FrameWorkTest"/>
+        </classes>
+    </test>
 </suite>

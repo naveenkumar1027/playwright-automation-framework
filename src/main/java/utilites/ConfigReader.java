@@ -1,4 +1,4 @@
-package utils;
+package utilites;
 
 import java.io.FileInputStream;
 import java.io.IOException;
